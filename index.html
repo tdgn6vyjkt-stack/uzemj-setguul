@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UZEMJ MAGAZINE | Үзэмж Сэтгүүл</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Feminine Ultra-Luxury 2026 Palette */
+      --bg-primary: #FAF6F3;
+      --bg-secondary: #F4ECE8;
+      --bg-dark: #1E1418;
+      --bg-card: #FFFFFF;
+      --text-primary: #21171B;
+      --text-secondary: #68555D;
+      --text-on-dark: #FAF6F3;
+      --accent-rose: #C88A94;
+      --accent-gold: #C5A26A;
+      --border-hairline: rgba(33, 23, 27, 0.12);
+      --border-light: rgba(250, 246, 243, 0.16);
+      --glass-bg: rgba(250, 246, 243, 0.85);
+      --btn-bg: #1E1418;
+      --btn-text: #FAF6F3;
+      --shadow-soft: 0 20px 50px rgba(33, 23, 27, 0.06);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --base-font-size: 16px;
+    }
+
+    /* On-Demand High Contrast Accessibility Mode (Black & Yellow) */
+    body.high-contrast {
+      --bg-primary: #000000;
+      --bg-secondary: #0A0A0A;
+      --bg-dark: #000000;
+      --bg-card: #111111;
+      --text-primary: #FFFFFF;
+      --text-secondary: #FFE600;
+      --text-on-dark: #FFFFFF;
+      --accent-rose: #FFE600;
+      --accent-gold: #FFE600;
+      --border-hairline: #FFE600;
+      --border-light: #FFE600;
+      --glass-bg: rgba(0, 0, 0, 0.95);
+      --btn-bg: #FFE600;
+      --btn-text: #000000;
+      --shadow-soft: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--base-font-size);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Reading Progress Bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Skip Link for Screen Readers */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 12px 20px;
+      z-index: 2000;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 10px; top: 10px; }
+
+    /* Accessibility & Sticky Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .a11y-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 5%;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .a11y-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .a11y-btn {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      padding: 5px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: all 0.25s ease;
+    }
+
+    .a11y-btn:hover,
+    .a11y-btn.active {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 5%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Ornamental Luxury Masthead */
+    .masthead {
+      position: relative;
+      text-align: center;
+      padding: 88px 5% 68px;
+      background:
+        radial-gradient(ellipse at 20% 25%, rgba(200, 138, 148, 0.16), transparent 55%),
+        radial-gradient(ellipse at 80% 75%, rgba(197, 162, 106, 0.14), transparent 55%),
+        var(--bg-primary);
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    body.high-contrast .masthead {
+      background: #000000;
+    }
+
+    .corner-mark {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .corner-tl { top: 24px; left: 5%; border-top: 1px solid var(--accent-gold); border-left: 1px solid var(--accent-gold); }
+    .corner-tr { top: 24px; right: 5%; border-top: 1px solid var(--accent-gold); border-right: 1px solid var(--accent-gold); }
+    .corner-bl { bottom: 24px; left: 5%; border-bottom: 1px solid var(--accent-gold); border-left: 1px solid var(--accent-gold); }
+    .corner-br { bottom: 24px; right: 5%; border-bottom: 1px solid var(--accent-gold); border-right: 1px solid var(--accent-gold); }
+
+    .masthead-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .masthead-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.6rem, 9.5vw, 8.2rem);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      line-height: 0.95;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .masthead-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: var(--accent-rose);
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+
+    .masthead-mission {
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 18px;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 84px 5%;
+    }
+
+    .section-band-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-band-dark {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 20px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .section-band-dark .section-header {
+      border-bottom-color: var(--border-light);
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    /* Industry News Calm Bento Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .news-meta {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .news-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .news-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Long-Form Runway & Fashion Week Articles */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .article-img-wrap {
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      position: relative;
+    }
+
+    .article-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .article-card:hover .article-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .article-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .article-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .article-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      line-height: 1.18;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .article-excerpt {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .article-byline {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .btn-luxury {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--btn-bg);
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-luxury:hover {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--accent-gold);
+    }
+
+    /* Lead Trend Essay (Long-Form Feature) */
+    .lead-essay {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .lead-essay-img {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .lead-essay-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pull-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.65rem;
+      line-height: 1.38;
+      color: var(--accent-rose);
+      border-left: 2px solid var(--accent-gold);
+      padding-left: 22px;
+      margin: 28px 0;
+    }
+
+    body.high-contrast .pull-quote {
+      color: #FFE600;
+    }
+
+    .lead-essay-content p {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* Mongolian Designers Dark Luxury Section */
+    .designer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 44px;
+    }
+
+    .designer-card {
+      border: 1px solid var(--border-light);
+      padding: 36px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .designer-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      margin-bottom: 24px;
+    }
+
+    .designer-card h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--text-on-dark);
+    }
+
+    .designer-card p {
+      color: rgba(250, 246, 243, 0.78);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .section-band-dark .btn-luxury {
+      background: var(--accent-gold);
+      color: #1E1418;
+      border-color: var(--accent-gold);
+    }
+
+    .section-band-dark .btn-luxury:hover {
+      background: transparent;
+      color: #FAF6F3;
+      border-color: #FAF6F3;
+    }
+
+    body.high-contrast .section-band-dark .btn-luxury {
+      background: #FFE600;
+      color: #000000;
+      border-color: #FFE600;
+    }
+
+    /* Contact & Feedback Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .phone-highlight {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--accent-gold);
+      text-decoration: none;
+      display: inline-block;
+      margin: 16px 0;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: 2px solid var(--accent-gold);
+      border-color: transparent;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 5%;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+    }
+
+    /* Full Article Reader Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 12, 14, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1500;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-dialog {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-gold);
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 48px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.12;
+      margin: 10px 0 18px;
+    }
+
+    .modal-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .modal-body p {
+      margin-bottom: 18px;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .takeaways-box {
+      margin-top: 28px;
+      padding: 24px;
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    .takeaways-box h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .takeaways-box ul {
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    .takeaways-box li { margin-bottom: 6px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .editorial-grid { grid-template-columns: repeat(2, 1fr); }
+      .lead-essay, .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .news-grid, .editorial-grid, .designer-grid { grid-template-columns: 1fr; }
+      .modal-dialog { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Үндсэн агуулга руу шилжих</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header>
+    <div class="a11y-bar" role="region" aria-label="Хүртээмжийн тохиргоо">
+      <span>Хүртээмжтэй загварын хэвлэл • 2026</span>
+      <div class="a11y-controls">
+        <button class="a11y-btn" id="font-dec" aria-label="Үсгийн хэмжээ жижигрүүлэх">A-</button>
+        <button class="a11y-btn" id="font-reset" aria-label="Үсгийн хэмжээ хэвийн болгох">100%</button>
+        <button class="a11y-btn" id="font-inc" aria-label="Үсгийн хэмжээ томруулах">A+</button>
+        <button class="a11y-btn" id="contrast-toggle" aria-pressed="false">Өндөр ялгарал</button>
+      </div>
+    </div>
+    <nav class="nav-inner" aria-label="Үндсэн цэс">
+      <a href="#" class="nav-brand">UZEMJ</a>
+      <ul class="nav-links">
+        <li><a href="#news">Шинэ мэдээ</a></li>
+        <li><a href="#runway">Fashion Weeks</a></li>
+        <li><a href="#trends">Трендүүд</a></li>
+        <li><a href="#mongolia">Монгол дизайнерууд</a></li>
+        <li><a href="#contact">Холбоо барих</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Ornamental Luxury Masthead -->
+    <section class="masthead">
+      <div class="corner-mark corner-tl" aria-hidden="true"></div>
+      <div class="corner-mark corner-tr" aria-hidden="true"></div>
+      <div class="corner-mark corner-bl" aria-hidden="true"></div>
+      <div class="corner-mark corner-br" aria-hidden="true"></div>
+      <p class="masthead-kicker">Дэлхийн болон Монголын загварын дижитал сэтгүүл</p>
+      <h1 class="masthead-title">UZEMJ</h1>
+      <p class="masthead-sub">Үзэмж, гоо сайхан ба хүртээмжтэй загварын ертөнц</p>
+      <p class="masthead-mission">
+        Милан, Парис, Нью-Йоркийн тайзнаас эхлээд Монголын шилдэг дизайнеруудын бүтээлийг хүн бүрт, ялангуяа харааны бэрхшээлтэй иргэдэд хүртээмжтэйгээр хүргэнэ.
+      </p>
+    </section>
+
+    <!-- Industry News Calm Grid -->
+    <section id="news" class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Industry Dispatch</span>
+          <h2 class="section-title">Салбарын шинэ мэдээ</h2>
+        </div>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <div>
+            <p class="news-meta">Парис • Haute Couture</p>
+            <h3>Парисын загварын долоо хоногт байгалийн торгон минимализм ноёллоо</h3>
+            <p>Загварын ордон бүр гар хийцийн хатгамал болон хөдөлгөөнд уян хатан силуэтүүдийг онцоллоо.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <p class="news-meta">Милан • Эдийн засаг</p>
+            <h3>Италийн тансаг брэндүүд тогтвортой ноолуурын хөрөнгө
