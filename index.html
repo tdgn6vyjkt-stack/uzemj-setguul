@@ -1,770 +1,1250 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="mn" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UZEMJ MAGAZINE | Үзэмж Сэтгүүл</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      /* Feminine Ultra-Luxury 2026 Palette */
-      --bg-primary: #FAF6F3;
-      --bg-secondary: #F4ECE8;
-      --bg-dark: #1E1418;
-      --bg-card: #FFFFFF;
-      --text-primary: #21171B;
-      --text-secondary: #68555D;
-      --text-on-dark: #FAF6F3;
-      --accent-rose: #C88A94;
-      --accent-gold: #C5A26A;
-      --border-hairline: rgba(33, 23, 27, 0.12);
-      --border-light: rgba(250, 246, 243, 0.16);
-      --glass-bg: rgba(250, 246, 243, 0.85);
-      --btn-bg: #1E1418;
-      --btn-text: #FAF6F3;
-      --shadow-soft: 0 20px 50px rgba(33, 23, 27, 0.06);
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --base-font-size: 16px;
-    }
-
-    /* On-Demand High Contrast Accessibility Mode (Black & Yellow) */
-    body.high-contrast {
-      --bg-primary: #000000;
-      --bg-secondary: #0A0A0A;
-      --bg-dark: #000000;
-      --bg-card: #111111;
-      --text-primary: #FFFFFF;
-      --text-secondary: #FFE600;
-      --text-on-dark: #FFFFFF;
-      --accent-rose: #FFE600;
-      --accent-gold: #FFE600;
-      --border-hairline: #FFE600;
-      --border-light: #FFE600;
-      --glass-bg: rgba(0, 0, 0, 0.95);
-      --btn-bg: #FFE600;
-      --btn-text: #000000;
-      --shadow-soft: none;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: var(--base-font-size);
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.75;
-      transition: background-color 0.35s ease, color 0.35s ease;
-      overflow-x: hidden;
-    }
-
-    /* Top Reading Progress Bar */
-    #reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
-      z-index: 1000;
-      transition: width 0.1s linear;
-    }
-
-    /* Skip Link for Screen Readers */
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      padding: 12px 20px;
-      z-index: 2000;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .skip-link:focus { left: 10px; top: 10px; }
-
-    /* Accessibility & Sticky Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .a11y-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 5%;
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .a11y-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .a11y-btn {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
-      padding: 5px 12px;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      letter-spacing: 0.05em;
-      transition: all 0.25s ease;
-    }
-
-    .a11y-btn:hover,
-    .a11y-btn.active {
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border-color: var(--btn-bg);
-    }
-
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 5%;
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-
-    .nav-brand {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      position: relative;
-      padding-bottom: 4px;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0%;
-      height: 1px;
-      background: var(--accent-gold);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover::after { width: 100%; }
-
-    /* Ornamental Luxury Masthead */
-    .masthead {
-      position: relative;
-      text-align: center;
-      padding: 88px 5% 68px;
-      background:
-        radial-gradient(ellipse at 20% 25%, rgba(200, 138, 148, 0.16), transparent 55%),
-        radial-gradient(ellipse at 80% 75%, rgba(197, 162, 106, 0.14), transparent 55%),
-        var(--bg-primary);
-      border-bottom: 1px solid var(--border-hairline);
-      overflow: hidden;
-    }
-
-    body.high-contrast .masthead {
-      background: #000000;
-    }
-
-    .corner-mark {
-      position: absolute;
-      width: 44px;
-      height: 44px;
-      pointer-events: none;
-      opacity: 0.55;
-    }
-    .corner-tl { top: 24px; left: 5%; border-top: 1px solid var(--accent-gold); border-left: 1px solid var(--accent-gold); }
-    .corner-tr { top: 24px; right: 5%; border-top: 1px solid var(--accent-gold); border-right: 1px solid var(--accent-gold); }
-    .corner-bl { bottom: 24px; left: 5%; border-bottom: 1px solid var(--accent-gold); border-left: 1px solid var(--accent-gold); }
-    .corner-br { bottom: 24px; right: 5%; border-bottom: 1px solid var(--accent-gold); border-right: 1px solid var(--accent-gold); }
-
-    .masthead-kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      margin-bottom: 18px;
-      font-weight: 600;
-    }
-
-    .masthead-title {
-      font-family: var(--font-serif);
-      font-size: clamp(3.6rem, 9.5vw, 8.2rem);
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      line-height: 0.95;
-      color: var(--text-primary);
-      margin-bottom: 14px;
-    }
-
-    .masthead-sub {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(1.1rem, 2vw, 1.5rem);
-      color: var(--accent-rose);
-      letter-spacing: 0.08em;
-      margin-bottom: 24px;
-    }
-
-    .masthead-mission {
-      max-width: 620px;
-      margin: 0 auto;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 18px;
-    }
-
-    /* Layout Container */
-    .container {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 84px 5%;
-    }
-
-    .section-band-alt {
-      background-color: var(--bg-secondary);
-      border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .section-band-dark {
-      background-color: var(--bg-dark);
-      color: var(--text-on-dark);
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 20px;
-      margin-bottom: 48px;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .section-band-dark .section-header {
-      border-bottom-color: var(--border-light);
-    }
-
-    .section-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      font-weight: 600;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 4vw, 3.3rem);
-      font-weight: 500;
-      line-height: 1.08;
-    }
-
-    /* Industry News Calm Bento Grid */
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .news-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .news-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-gold);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .news-meta {
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-rose);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .news-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.38rem;
-      font-weight: 600;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .news-card p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* Long-Form Runway & Fashion Week Articles */
-    .editorial-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 36px;
-    }
-
-    .article-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .article-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .article-img-wrap {
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      position: relative;
-    }
-
-    .article-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.7s ease;
-    }
-
-    .article-card:hover .article-img-wrap img {
-      transform: scale(1.04);
-    }
-
-    .article-body {
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .article-tag {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .article-title {
-      font-family: var(--font-serif);
-      font-size: 1.85rem;
-      line-height: 1.18;
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-
-    .article-excerpt {
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .article-byline {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 14px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .btn-luxury {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: 1px solid var(--btn-bg);
-      padding: 12px 24px;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    .btn-luxury:hover {
-      background: transparent;
-      color: var(--text-primary);
-      border-color: var(--accent-gold);
-    }
-
-    /* Lead Trend Essay (Long-Form Feature) */
-    .lead-essay {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .lead-essay-img {
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      border: 1px solid var(--border-hairline);
-    }
-
-    .lead-essay-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .pull-quote {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.65rem;
-      line-height: 1.38;
-      color: var(--accent-rose);
-      border-left: 2px solid var(--accent-gold);
-      padding-left: 22px;
-      margin: 28px 0;
-    }
-
-    body.high-contrast .pull-quote {
-      color: #FFE600;
-    }
-
-    .lead-essay-content p {
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    /* Mongolian Designers Dark Luxury Section */
-    .designer-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 44px;
-    }
-
-    .designer-card {
-      border: 1px solid var(--border-light);
-      padding: 36px;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .designer-card img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      margin-bottom: 24px;
-    }
-
-    .designer-card h3 {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      margin-bottom: 10px;
-      color: var(--text-on-dark);
-    }
-
-    .designer-card p {
-      color: rgba(250, 246, 243, 0.78);
-      font-size: 0.94rem;
-      margin-bottom: 20px;
-    }
-
-    .section-band-dark .btn-luxury {
-      background: var(--accent-gold);
-      color: #1E1418;
-      border-color: var(--accent-gold);
-    }
-
-    .section-band-dark .btn-luxury:hover {
-      background: transparent;
-      color: #FAF6F3;
-      border-color: #FAF6F3;
-    }
-
-    body.high-contrast .section-band-dark .btn-luxury {
-      background: #FFE600;
-      color: #000000;
-      border-color: #FFE600;
-    }
-
-    /* Contact & Feedback Section */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 60px;
-      align-items: start;
-    }
-
-    .phone-highlight {
-      font-family: var(--font-serif);
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
-      color: var(--accent-gold);
-      text-decoration: none;
-      display: inline-block;
-      margin: 16px 0;
-      letter-spacing: 0.06em;
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 14px 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: 2px solid var(--accent-gold);
-      border-color: transparent;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 40px 5%;
-      border-top: 1px solid var(--border-hairline);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.08em;
-    }
-
-    /* Full Article Reader Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(18, 12, 14, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 1500;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal-dialog {
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      border: 1px solid var(--accent-gold);
-      max-width: 820px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 48px;
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      background: transparent;
-      border: 1px solid var(--border-hairline);
-      color: var(--text-primary);
-      width: 38px;
-      height: 38px;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .modal-article-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 4vw, 2.9rem);
-      line-height: 1.12;
-      margin: 10px 0 18px;
-    }
-
-    .modal-meta {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-
-    .modal-body p {
-      margin-bottom: 18px;
-      font-size: 1rem;
-      line-height: 1.85;
-    }
-
-    .takeaways-box {
-      margin-top: 28px;
-      padding: 24px;
-      background: var(--bg-secondary);
-      border-left: 3px solid var(--accent-gold);
-    }
-
-    .takeaways-box h4 {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-    }
-
-    .takeaways-box ul {
-      padding-left: 20px;
-      color: var(--text-secondary);
-    }
-
-    .takeaways-box li { margin-bottom: 6px; }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .news-grid { grid-template-columns: repeat(2, 1fr); }
-      .editorial-grid { grid-template-columns: repeat(2, 1fr); }
-      .lead-essay, .contact-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .news-grid, .editorial-grid, .designer-grid { grid-template-columns: 1fr; }
-      .modal-dialog { padding: 28px 22px; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UZEMJ MAGAZINE — Үзэмж Загварын Сэтгүүл</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (modern luxury sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===================================================================
+           DEFAULT FEMININE LUXURY MODE: 2026 Couture / Pearl-Blush Aesthetic
+           Warm Pearl-Blush Ivory (#FAF6F3) + Rose-Champagne (#F4ECE8)
+           + Plum-Obsidian Velvet (#1E1418) + Dusty Rose Gold (#C88A94)
+           =================================================================== */
+        :root {
+            --font-scale: 1;
+            --bg-dark: #1E1418;
+            --bg-surface-dark: #281B20;
+            --bg-light: #FAF6F3;
+            --bg-surface-light: #F4ECE8;
+            --text-dark: #241B1F;
+            --text-light: #FAF6F3;
+            --muted-dark: #D0BDC3;
+            --muted-light: #6B5960;
+            --gold: #C5A26A;
+            --gold-bright: #DFC086;
+            --rose: #C88A94;
+            --border-dark: rgba(200, 138, 148, 0.28);
+            --border-light: rgba(36, 27, 31, 0.11);
+            --glass-bg: rgba(30, 20, 24, 0.78);
+            --accent: #C88A94;
+            --accent-text: #1E1418;
+        }
+
+        /* ===================================================================
+           ONE-CLICK HIGH-CONTRAST ACCESSIBILITY MODE ("Өндөр ялгарал")
+           Pure #000000 background, #FFFFFF text, #FFE600 high-vis accents
+           =================================================================== */
+        body.high-contrast {
+            --bg-dark: #000000;
+            --bg-surface-dark: #000000;
+            --bg-light: #000000;
+            --bg-surface-light: #0A0A0A;
+            --text-dark: #FFFFFF;
+            --text-light: #FFFFFF;
+            --muted-dark: #F5F5F5;
+            --muted-light: #F5F5F5;
+            --gold: #FFE600;
+            --gold-bright: #FFE600;
+            --rose: #FFE600;
+            --border-dark: #FFE600;
+            --border-light: #FFE600;
+            --glass-bg: #000000;
+            --accent: #FFE600;
+            --accent-text: #000000;
+        }
+
+        html {
+            font-size: calc(16px * var(--font-scale));
+            background-color: var(--bg-light);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Top Scroll Reading-Progress Bar */
+        #reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 90;
+            background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose));
+            transition: width 0.08s linear;
+        }
+        body.high-contrast #reading-progress {
+            background: #FFE600;
+            height: 4px;
+        }
+
+        /* Architectural Band Helpers */
+        .band-dark {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+        .band-surface-dark {
+            background-color: var(--bg-surface-dark);
+            color: var(--text-light);
+            border-color: var(--border-dark);
+        }
+        .band-light {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+        .band-surface-light {
+            background-color: var(--bg-surface-light);
+            color: var(--text-dark);
+            border-color: var(--border-light);
+        }
+
+        .text-gold { color: var(--gold); }
+        .text-rose { color: var(--rose); }
+        .text-muted-dark { color: var(--muted-dark); }
+        .text-muted-light { color: var(--muted-light); }
+        .border-dark-hair { border-color: var(--border-dark); }
+        .border-light-hair { border-color: var(--border-light); }
+
+        /* Glassmorphic Floating Header */
+        .glass-nav {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-dark);
+        }
+        body.high-contrast .glass-nav {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-bottom: 2px solid #FFE600;
+        }
+
+        /* Luxury Spec-Sheet Corner Registration Marks */
+        .corner-frame {
+            position: relative;
+        }
+        .corner-frame::before,
+        .corner-frame::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+            border-color: var(--gold);
+            opacity: 0.65;
+            transition: opacity 0.3s ease;
+        }
+        .corner-frame::before {
+            top: 0;
+            left: 0;
+            border-top: 1px solid var(--gold);
+            border-left: 1px solid var(--gold);
+        }
+        .corner-frame::after {
+            bottom: 0;
+            right: 0;
+            border-bottom: 1px solid var(--gold);
+            border-right: 1px solid var(--gold);
+        }
+        body.high-contrast .corner-frame::before,
+        body.high-contrast .corner-frame::after {
+            border-width: 2px;
+            opacity: 1;
+        }
+
+        /* Ambient Luxury Radial Glows */
+        .hero-vignette {
+            background:
+                radial-gradient(circle at 50% 42%, rgba(200, 138, 148, 0.22) 0%, transparent 55%),
+                linear-gradient(180deg, rgba(30, 20, 24, 0.72) 0%, rgba(30, 20, 24, 0.36) 45%, rgba(30, 20, 24, 0.96) 100%);
+        }
+        body.high-contrast .hero-vignette {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.72) 50%, #000000 100%);
+        }
+
+        /* Tactile Sheen & Glow Pill CTA */
+        .btn-luxury {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 100%);
+            color: #1E1418;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px -10px rgba(200, 138, 148, 0.65);
+        }
+        body.high-contrast .btn-luxury {
+            background: #FFE600;
+            color: #000000;
+            border: 2px solid #FFE600;
+            box-shadow: none;
+        }
+
+        .btn-outline-luxury {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+        .btn-outline-luxury:hover {
+            background-color: var(--gold);
+            color: var(--accent-text);
+        }
+        body.high-contrast .btn-outline-luxury {
+            border-width: 2px;
+        }
+
+        /* Editorial Pull Quote Accent */
+        .pull-quote {
+            border-left: 2px solid var(--rose);
+            padding-left: 1.5rem;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+        }
+        body.high-contrast .pull-quote {
+            border-left: 4px solid #FFE600;
+            color: #FFE600;
+        }
+
+        /* Smooth Editorial Image Zoom */
+        .photo-zoom {
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        }
+        .group:hover .photo-zoom {
+            transform: scale(1.05);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        body.high-contrast .reveal {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
+        /* High Contrast & Keyboard Focus Accessibility */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--gold) !important;
+            outline-offset: 3px;
+        }
+
+        body.high-contrast .border-hc {
+            border: 2px solid #FFE600 !important;
+        }
+
+        /* Dark Glass Form Inputs */
+        .luxury-input {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(201, 169, 110, 0.28);
+            color: var(--text-light);
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+        .luxury-input::placeholder {
+            color: var(--muted-dark);
+        }
+        .luxury-input:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        body.high-contrast .luxury-input {
+            background: #000000;
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+        }
+        body.high-contrast .luxury-input:focus {
+            border-color: #FFE600;
+        }
+
+        /* Color Swatch Active State */
+        .swatch-btn.active {
+            transform: scale(1.18);
+            box-shadow: 0 0 0 2px var(--bg-dark), 0 0 0 4px var(--gold);
+        }
+
+        /* Subtle Horizontal Scrollbar Removal */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Үндсэн агуулга руу шилжих</a>
-  <div id="reading-progress" aria-hidden="true"></div>
+<body class="antialiased selection:bg-[#C88A94] selection:text-[#1E1418]">
 
-  <header>
-    <div class="a11y-bar" role="region" aria-label="Хүртээмжийн тохиргоо">
-      <span>Хүртээмжтэй загварын хэвлэл • 2026</span>
-      <div class="a11y-controls">
-        <button class="a11y-btn" id="font-dec" aria-label="Үсгийн хэмжээ жижигрүүлэх">A-</button>
-        <button class="a11y-btn" id="font-reset" aria-label="Үсгийн хэмжээ хэвийн болгох">100%</button>
-        <button class="a11y-btn" id="font-inc" aria-label="Үсгийн хэмжээ томруулах">A+</button>
-        <button class="a11y-btn" id="contrast-toggle" aria-pressed="false">Өндөр ялгарал</button>
-      </div>
-    </div>
-    <nav class="nav-inner" aria-label="Үндсэн цэс">
-      <a href="#" class="nav-brand">UZEMJ</a>
-      <ul class="nav-links">
-        <li><a href="#news">Шинэ мэдээ</a></li>
-        <li><a href="#runway">Fashion Weeks</a></li>
-        <li><a href="#trends">Трендүүд</a></li>
-        <li><a href="#mongolia">Монгол дизайнерууд</a></li>
-        <li><a href="#contact">Холбоо барих</a></li>
-      </ul>
-    </nav>
-  </header>
+    <!-- Subtle Top Scroll Reading-Progress Bar -->
+    <div id="reading-progress" aria-hidden="true"></div>
 
-  <main id="main-content">
-    <!-- Ornamental Luxury Masthead -->
-    <section class="masthead">
-      <div class="corner-mark corner-tl" aria-hidden="true"></div>
-      <div class="corner-mark corner-tr" aria-hidden="true"></div>
-      <div class="corner-mark corner-bl" aria-hidden="true"></div>
-      <div class="corner-mark corner-br" aria-hidden="true"></div>
-      <p class="masthead-kicker">Дэлхийн болон Монголын загварын дижитал сэтгүүл</p>
-      <h1 class="masthead-title">UZEMJ</h1>
-      <p class="masthead-sub">Үзэмж, гоо сайхан ба хүртээмжтэй загварын ертөнц</p>
-      <p class="masthead-mission">
-        Милан, Парис, Нью-Йоркийн тайзнаас эхлээд Монголын шилдэг дизайнеруудын бүтээлийг хүн бүрт, ялангуяа харааны бэрхшээлтэй иргэдэд хүртээмжтэйгээр хүргэнэ.
-      </p>
-    </section>
+    <!-- Skip Link for Screen Readers -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-3 focus:bg-[#FFE600] focus:text-black focus:font-bold focus:rounded-full">
+        Үндсэн агуулга руу шууд шилжих
+    </a>
 
-    <!-- Industry News Calm Grid -->
-    <section id="news" class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">Industry Dispatch</span>
-          <h2 class="section-title">Салбарын шинэ мэдээ</h2>
+    <!-- ===================================================================
+         TOP SLIM ACCESSIBILITY UTILITY BAR
+         =================================================================== -->
+    <div role="region" aria-label="Хүртээмжийн тохиргоо" class="band-dark border-b border-dark-hair relative z-50">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 tracking-[0.18em] uppercase text-muted-dark font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#C9A96E]" aria-hidden="true"></span>
+                <span>Дугаар IV &bull; Өвөл 2026</span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="hidden sm:inline text-muted-dark tracking-wider">Үсэг:</span>
+                <div class="flex items-center border border-dark-hair rounded-full p-0.5">
+                    <button type="button" id="font-dec" aria-label="Үсгийн хэмжээ багасгах" class="px-2.5 py-0.5 rounded-full hover:bg-white/10 font-medium transition">A-</button>
+                    <button type="button" id="font-reset" aria-label="Үсгийн хэмжээг хэвийн болгох" class="px-2.5 py-0.5 rounded-full hover:bg-white/10 font-medium transition">100%</button>
+                    <button type="button" id="font-inc" aria-label="Үсгийн хэмжээ томруулах" class="px-2.5 py-0.5 rounded-full hover:bg-white/10 font-medium transition">A+</button>
+                </div>
+
+                <!-- One-Click High-Contrast Mode Toggle -->
+                <button type="button" id="contrast-toggle" aria-pressed="false" class="px-3.5 py-1 rounded-full btn-outline-luxury font-semibold tracking-wider uppercase text-[11px] flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 3v18" stroke-linecap="round"/>
+                    </svg>
+                    <span id="contrast-label">Өндөр ялгарал</span>
+                </button>
+            </div>
         </div>
-      </div>
-      <div class="news-grid">
-        <article class="news-card">
-          <div>
-            <p class="news-meta">Парис • Haute Couture</p>
-            <h3>Парисын загварын долоо хоногт байгалийн торгон минимализм ноёллоо</h3>
-            <p>Загварын ордон бүр гар хийцийн хатгамал болон хөдөлгөөнд уян хатан силуэтүүдийг онцоллоо.</p>
-          </div>
-        </article>
-        <article class="news-card">
-          <div>
-            <p class="news-meta">Милан • Эдийн засаг</p>
-            <h3>Италийн тансаг брэндүүд тогтвортой ноолуурын хөрөнгө
+    </div>
+
+    <!-- ===================================================================
+         GLASSMORPHIC FLOATING STICKY NAVIGATION
+         =================================================================== -->
+    <header class="glass-nav sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <!-- Delicate Architectural Monogram Emblem -->
+                <svg class="w-7 h-7 sm:w-8 sm:h-8 text-gold transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                    <rect x="6" y="6" width="28" height="28" transform="rotate(45 20 20)"/>
+                    <circle cx="20" cy="20" r="8"/>
+                    <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
+                </svg>
+                <div class="leading-none">
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-[0.26em] block">UZEMJ</span>
+                    <span class="text-[9px] tracking-[0.38em] uppercase text-gold block mt-0.5">СЭТГҮҮЛ</span>
+                </div>
+            </a>
+
+            <nav aria-label="Үндсэн цэс" class="hidden lg:block">
+                <ul class="flex items-center gap-8 text-[11px] font-medium uppercase tracking-[0.22em]">
+                    <li><a href="#news" class="text-muted-dark hover:text-gold transition">Шинэ мэдээ</a></li>
+                    <li><a href="#runway" class="text-muted-dark hover:text-gold transition">Загварын тайз</a></li>
+                    <li><a href="#trends" class="text-muted-dark hover:text-gold transition">Тренд нийтлэл</a></li>
+                    <li><a href="#local-designers" class="text-muted-dark hover:text-gold transition">Монгол дизайнерууд</a></li>
+                </ul>
+            </nav>
+
+            <a href="#contact" class="px-4 sm:px-5 py-2 rounded-full btn-luxury text-[11px] font-semibold uppercase tracking-[0.18em] shrink-0">
+                Холбоо барих
+            </a>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ===================================================================
+             HERO / MASTHEAD: Dramatic Couture Runway Showcase
+             =================================================================== -->
+        <section class="relative min-h-[88vh] sm:min-h-[92vh] flex items-end overflow-hidden band-dark" aria-label="Нүүр хэсэг">
+            <!-- Full-Bleed Dramatic Couture Runway Photography -->
+            <img
+                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=2000&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1E1418/C88A94?text=UZEMJ+COUTURE';"
+                alt="UZEMJ сэтгүүлийн нүүр зураг: 2026 оны авангард өндөр загварын тайзны төрх"
+                class="absolute inset-0 w-full h-full object-cover object-top scale-105"
+            >
+            <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+
+            <!-- Delicate Ornamental Crest Filigree Watermark -->
+            <svg class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] sm:w-[760px] sm:h-[760px] text-gold opacity-[0.09]" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true">
+                <circle cx="200" cy="200" r="190"/>
+                <circle cx="200" cy="200" r="150" stroke-dasharray="3 6"/>
+                <circle cx="200" cy="200" r="110"/>
+                <line x1="200" y1="0" x2="200" y2="400"/>
+                <line x1="0" y1="200" x2="400" y2="200"/>
+                <path d="M80 80 L320 320 M320 80 L80 320" opacity="0.5"/>
+            </svg>
+
+            <!-- Hero Framing Lines -->
+            <div class="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 pb-14 sm:pb-24 pt-32">
+                <div class="corner-frame p-6 sm:p-10 lg:p-14 border border-dark-hair/60 backdrop-blur-[3px] bg-[#1E1418]/35">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="w-12 h-px bg-[#C88A94]"></span>
+                                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.34em] text-gold">
+                                    2026 &middot; ЭМЭГТЭЙЛЭГ &amp; АВАНГАРД
+                                </span>
+                            </div>
+
+                            <h1 class="font-serif font-medium tracking-[0.18em] text-6xl sm:text-8xl lg:text-[8.5rem] leading-[0.88] text-white">
+                                UZEMJ
+                            </h1>
+
+                            <p class="mt-6 max-w-2xl text-base sm:text-xl font-light text-white/92 leading-relaxed">
+                                Дэлхийн болон Монголын загварын ертөнцийг хүртээмжтэй, тансаг өнцгөөс хүргэх дижитал сэтгүүл.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="#runway" class="px-8 py-4 rounded-full btn-luxury text-xs font-semibold uppercase tracking-[0.22em]">
+                                Нийтлэлүүд унших
+                            </a>
+                            <a href="#trends" class="px-8 py-4 rounded-full btn-outline-luxury text-xs font-semibold uppercase tracking-[0.22em]">
+                                Тренд шинжилгээ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             INDUSTRY NEWS: Calm Bento-Style 4-Card Editorial Grid
+             =================================================================== -->
+        <section id="news" class="band-surface-light border-t border-b border-light-hair py-20 sm:py-24" aria-labelledby="news-heading">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+                <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.34em] text-rose block mb-2">
+                            Industry Briefing
+                        </span>
+                        <h2 id="news-heading" class="font-serif text-3xl sm:text-5xl font-medium">
+                            Салбарын шинэ мэдээ
+                        </h2>
+                    </div>
+                    <span class="text-xs uppercase tracking-[0.22em] text-muted-light">
+                        2026 оны 12-р сар
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <article class="reveal band-light border border-light-hair border-hc p-7 rounded-2xl flex flex-col justify-between transition-shadow hover:shadow-lg">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-rose font-semibold mb-4">
+                                <span>Парис</span>
+                                <time datetime="2026-12-17">12.17</time>
+                            </div>
+                            <h3 class="font-serif text-2xl font-medium leading-snug mb-3">
+                                Сарнайн алт ба гүн хар өнгөний сэргэлт
+                            </h3>
+                            <p class="text-sm text-muted-light leading-relaxed">
+                                Хавар/зуны урьдчилсан шоугаар Парисын орднууд нарийн алтлаг хатгамал бүхий хар торгон даашинзуудыг онцоллоо.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="reveal band-light border border-light-hair border-hc p-7 rounded-2xl flex flex-col justify-between transition-shadow hover:shadow-lg">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-rose font-semibold mb-4">
+                                <span>Милан</span>
+                                <time datetime="2026-12-15">12.15</time>
+                            </div>
+                            <h3 class="font-serif text-2xl font-medium leading-snug mb-3">
+                                Монгол ноолуурын тогтвортой түншлэл
+                            </h3>
+                            <p class="text-sm text-muted-light leading-relaxed">
+                                Италийн тансаг брэндүүд байгальд ээлтэй Монгол ноолуурын шинэ улирлын гэрээгээ өргөжүүлж байна.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="reveal band-light border border-light-hair border-hc p-7 rounded-2xl flex flex-col justify-between transition-shadow hover:shadow-lg">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-rose font-semibold mb-4">
+                                <span>Улаанбаатар</span>
+                                <time datetime="2026-12-12">12.12</time>
+                            </div>
+                            <h3 class="font-serif text-2xl font-medium leading-snug mb-3">
+                                Шинэ үеийн дизайнеруудын өвлийн үзэсгэлэн
+                            </h3>
+                            <p class="text-sm text-muted-light leading-relaxed">
+                                Улаанбаатар хотноо 20 гаруй залуу студи оролцсон контемпорари загварын нээлттэй шоу эхлэхэд бэлэн боллоо.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="reveal band-light border border-light-hair border-hc p-7 rounded-2xl flex flex-col justify-between transition-shadow hover:shadow-lg">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-rose font-semibold mb-4">
+                                <span>Нью-Йорк</span>
+                                <time datetime="2026-12-10">12.10</time>
+                            </div>
+                            <h3 class="font-serif text-2xl font-medium leading-snug mb-3">
+                                Хүртээмжтэй загвар дэлхийн стандарт болов
+                            </h3>
+                            <p class="text-sm text-muted-light leading-relaxed">
+                                Харааны болон хөдөлгөөний бэрхшээлтэй иргэдэд ээлтэй соронзон товчтой пальто хамгийн их талархал хүлээлээ.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             RUNWAY & FASHION WEEKS (Милан, Парис, Нью-Йорк) + Interactive Palettes
+             =================================================================== -->
+        <section id="runway" class="band-dark py-20 sm:py-28 lg:py-32 relative overflow-hidden" aria-labelledby="runway-heading">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-dark-hair pb-8 mb-14">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.34em] text-gold block mb-2">
+                            01 / Дэлхийн тайз
+                        </span>
+                        <h2 id="runway-heading" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium">
+                            Загварын долоо хоногууд
+                        </h2>
+                    </div>
+
+                    <!-- Interactive Season Runway Color Swatches -->
+                    <div class="flex items-center gap-4">
+                        <span id="swatch-label" class="text-xs uppercase tracking-[0.2em] text-muted-dark">Өнгө: Шампань алт</span>
+                        <div class="flex items-center gap-2.5" role="group" aria-label="Тайзны өнгөний сонголт">
+                            <button type="button" class="swatch-btn active w-6 h-6 rounded-full bg-[#C9A96E] transition-transform" data-name="Шампань алт" aria-label="Шампань алт өнгө"></button>
+                            <button type="button" class="swatch-btn w-6 h-6 rounded-full bg-[#C88A94] transition-transform" data-name="Сарнайн туяа" aria-label="Сарнайн туяа өнгө"></button>
+                            <button type="button" class="swatch-btn w-6 h-6 rounded-full bg-[#2C1E22] border border-white/25 transition-transform" data-name="Эспрессо хилэн" aria-label="Эспрессо хилэн өнгө"></button>
+                            <button type="button" class="swatch-btn w-6 h-6 rounded-full bg-[#EAE4DC] transition-transform" data-name="Зааны ясан" aria-label="Зааны ясан өнгө"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Milan -->
+                    <article class="reveal group band-surface-dark border border-dark-hair overflow-hidden flex flex-col">
+                        <div class="aspect-[4/5] overflow-hidden relative">
+                            <img
+                                src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1000&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/141211/C9A96E?text=MILAN';"
+                                alt="Миланы загварын долоо хоногийн шинэ төрх"
+                                class="photo-zoom w-full h-full object-cover"
+                            >
+                            <span class="absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.28em] bg-black/75 text-gold px-3 py-1 backdrop-blur-sm">
+                                Милан &bull; 6 мин унших
+                            </span>
+                        </div>
+                        <div class="p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-rose mb-3">
+                                    <span>Б. Номин-Эрдэнэ</span>
+                                    <time datetime="2026-12-16">2026.12.16</time>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-medium mb-3 leading-snug">
+                                    Архитектурлаг мөр ба цэмцгэр эсгүүрийн сэргэлт
+                                </h3>
+                                <p class="text-sm text-muted-dark leading-relaxed mb-4">
+                                    Энэ улирлын Миланы загварын долоо хоногт Италийн уламжлалт оёдлын урлал орчин үеийн хүчирхэг эмэгтэйлэг силуэттэй төгс нэгдлээ.
+                                </p>
+                                <p class="text-sm text-muted-dark/90 leading-relaxed mb-6">
+                                    Хурц геометрийн мөр, нарийн бэлхүүс, хүнд жинтэй ноосон даавуу болон шампань алтлаг нарийн бүсний хослол нь зөвхөн ажил хэрэгч бус, үдшийн сонгодог төрхөд ч голлох байр суурь эзэлж байна.
+                                </p>
+                            </div>
+                            <button type="button" data-article="milan" class="open-article-btn w-full py-3 rounded-full btn-outline-luxury text-[11px] font-semibold uppercase tracking-[0.22em]">
+                                Нийтлэлийг бүрэн унших
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Paris -->
+                    <article class="reveal group band-surface-dark border border-dark-hair overflow-hidden flex flex-col">
+                        <div class="aspect-[4/5] overflow-hidden relative">
+                            <img
+                                src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1000&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/141211/C9A96E?text=PARIS';"
+                                alt="Парисын загварын долоо хоногийн өндөр урлал"
+                                class="photo-zoom w-full h-full object-cover"
+                            >
+                            <span class="absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.28em] bg-black/75 text-gold px-3 py-1 backdrop-blur-sm">
+                                Парис &bull; 7 мин унших
+                            </span>
+                        </div>
+                        <div class="p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-rose mb-3">
+                                    <span>Т. Сарнай</span>
+                                    <time datetime="2026-12-14">2026.12.14</time>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-medium mb-3 leading-snug">
+                                    Шөнийн хилэн ба Haute Couture гар урлалын тансаглал
+                                </h3>
+                                <p class="text-sm text-muted-dark leading-relaxed mb-4">
+                                    Парисын загварын орднууд хөдөлгөөнийг яруу найраг мэт амилуулсан урсгалтай торгон даашинз, гар хатгамал, гүн хилэн материалаар тайзыг эзэгнэлээ.
+                                </p>
+                                <p class="text-sm text-muted-dark/90 leading-relaxed mb-6">
+                                    Бүтээлч захирлууд дижитал хурдаас түр амсхийж, 1950-иад оны сонгодог draping техникийг сарнайн алтлаг туяа болон авангард пропорцтой зоригтойгоор сүлсэн нь онцгой байв.
+                                </p>
+                            </div>
+                            <button type="button" data-article="paris" class="open-article-btn w-full py-3 rounded-full btn-outline-luxury text-[11px] font-semibold uppercase tracking-[0.22em]">
+                                Нийтлэлийг бүрэн унших
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- New York -->
+                    <article class="reveal group band-surface-dark border border-dark-hair overflow-hidden flex flex-col">
+                        <div class="aspect-[4/5] overflow-hidden relative">
+                            <img
+                                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1000&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/141211/C9A96E?text=NEW+YORK';"
+                                alt="Нью-Йоркийн орчин үеийн хотын загвар"
+                                class="photo-zoom w-full h-full object-cover"
+                            >
+                            <span class="absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.28em] bg-black/75 text-gold px-3 py-1 backdrop-blur-sm">
+                                Нью-Йорк &bull; 5 мин унших
+                            </span>
+                        </div>
+                        <div class="p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-rose mb-3">
+                                    <span>Э. Маргад</span>
+                                    <time datetime="2026-12-11">2026.12.11</time>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-medium mb-3 leading-snug">
+                                    Хотын минимализм ба хүртээмжтэй дизайны хувьсгал
+                                </h3>
+                                <p class="text-sm text-muted-dark leading-relaxed mb-4">
+                                    Нью-Йоркийн тайзнаа өдөр тутмын тав тух, архитектурын цэмцгэр шугам, хүртээмжтэй шийдэл гурвын төгс тэнцвэр тод харагдлаа.
+                                </p>
+                                <p class="text-sm text-muted-dark/90 leading-relaxed mb-6">
+                                    Соронзон нууц товчтой кашемир пальто, өмсөж тайлахад хялбар өргөн ханцуй, биед эвтэйхэн уян хатан торго зэрэг нь орчин үеийн люкс загвар хүн бүрд нээлттэй болж буйг илтгэнэ.
+                                </p>
+                            </div>
+                            <button type="button" data-article="ny" class="open-article-btn w-full py-3 rounded-full btn-outline-luxury text-[11px] font-semibold uppercase tracking-[0.22em]">
+                                Нийтлэлийг бүрэн унших
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             LATEST TRENDS: In-Depth Editorial Essays + Featured Spread
+             =================================================================== -->
+        <section id="trends" class="band-light py-20 sm:py-28 lg:py-32" aria-labelledby="trends-heading">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-light-hair pb-8 mb-14">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.34em] text-rose block mb-2">
+                            02 / Гүнзгий шинжилгээ
+                        </span>
+                        <h2 id="trends-heading" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium">
+                            Сүүлийн үеийн загварын трендүүд
+                        </h2>
+                    </div>
+                    <p class="text-xs uppercase tracking-[0.22em] text-muted-light">
+                        Эссэ &bull; Загварчлал &bull; Урлал
+                    </p>
+                </div>
+
+                <!-- Lead Featured Trend Essay -->
+                <article class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-16 pb-16 border-b border-light-hair">
+                    <div class="lg:col-span-5">
+                        <div class="corner-frame p-3 border border-light-hair">
+                            <div class="aspect-[4/5] overflow-hidden bg-[#EAE5DF] border-hc">
+                                <img
+                                    src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/900x1125/EAE5DF/1A1716?text=TRENDS';"
+                                    alt="Уран баримлын минимализм ба шингэн торгон загварын төрх"
+                                    class="photo-zoom w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-rose font-semibold">
+                            <span>Онцлох нийтлэл</span>
+                            <span class="text-muted-light">&bull; 8 мин унших</span>
+                            <span class="text-muted-light">&bull; А. Энхжин</span>
+                        </div>
+                        <h3 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-tight">
+                            Уран баримлын минимализм ба шингэн торгоны яруу найраг
+                        </h3>
+                        <p class="text-base text-muted-light leading-relaxed">
+                            Сүүлийн жилүүдэд давамгайлсан «чимээгүй тансаглал» нь 2026 оны өвөл, хаврын улиралд илүү баримал мэт хэлбэртэй, эмэгтэйлэг бөгөөд өвөрмөц өнгө аяс руу шилжиж байна. Илүүдэл лого, хэт их чимэглэлээс татгалзсан дизайнерууд одоо даавууны жин, гэрэл ойлгох чанар, оёдлын миллиметрийн нарийвчлалд бүх анхаарлаа хандуулж байна.
+                        </p>
+                        <blockquote class="pull-quote text-xl sm:text-2xl text-gold my-6">
+                            “Жинхэнэ тансаглал нь анхны харцаар хашгирах бус, харин биед хүрэх агшинд болон алхах хөдөлгөөнд мэдрэгддэг.”
+                        </blockquote>
+                        <p class="text-sm sm:text-base text-muted-light leading-relaxed">
+                            Зааны ясан, сувдан ягаан, гүн эспрессо өнгөтэй шингэн торгон даашинз нь хүнд жинтэй кашемир пальтотой хоршин өдөр тутмын хувцаслалтад хүртэл галерейн бүтээл мэт сэтгэгдэл төрүүлж байна.
+                        </p>
+                        <button type="button" data-article="trend-minimal" class="open-article-btn px-8 py-3.5 rounded-full btn-luxury text-xs font-semibold uppercase tracking-[0.22em]">
+                            Нийтлэлийг бүрэн унших
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Two Additional Long-Form Trend Essays -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <article class="reveal band-surface-light border border-light-hair border-hc p-8 sm:p-10 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-rose font-semibold mb-4">
+                                <span>02 / Maximalism</span>
+                                <span class="text-muted-light">6 мин унших</span>
+                            </div>
+                            <h3 class="font-serif text-3xl font-medium mb-4 leading-snug">
+                                Авангард максимализм ба Барокко урлагийн эргэн ирэлт
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted-light leading-relaxed mb-4">
+                                Минимализмын эсрэг хөдөлгөөн болж гарч ирсэн орчин үеийн максимализм нь эртний барокко хээ, том хэмжээтэй алтлаг чимэглэл, хилэн ба торны зоригтой давхаргыг нэг дор цогцлоож байна.
+                            </p>
+                            <p class="text-sm text-muted-light leading-relaxed mb-6">
+                                Энэ нь хувь хүний дотоод ертөнц, зоригтой илэрхийллийг чухалчилдаг 2026 оны шинэ үеийн уншигчдад онцгой таалагдаж байна.
+                            </p>
+                        </div>
+                        <button type="button" data-article="trend-maximal" class="open-article-btn text-left text-xs font-semibold uppercase tracking-[0.22em] text-rose hover:underline underline-offset-4">
+                            Бүрэн нийтлэл унших →
+                        </button>
+                    </article>
+
+                    <article class="reveal band-surface-light border border-light-hair border-hc p-8 sm:p-10 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-rose font-semibold mb-4">
+                                <span>03 / Eveningwear</span>
+                                <span class="text-muted-light">5 мин унших</span>
+                            </div>
+                            <h3 class="font-serif text-3xl font-medium mb-4 leading-snug">
+                                Архитектурлаг үдшийн даашинз ба орчин үеийн draping
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted-light leading-relaxed mb-4">
+                                Улаан хивсний болон ёслолын хувцаслалтад тэгш бус хэм, баримал мэт нугалаас (draping), гүн сарнайн туяатай торгон материалууд шинэ стандарт тогтоож байна.
+                            </p>
+                            <p class="text-sm text-muted-light leading-relaxed mb-6">
+                                Даашинз бүр биеийн давуу талыг хэт шахалгүйгээр зөөлөн, хүндэтгэлтэй, эмэгтэйлэг тодотгох ухаалаг бүтэцтэй болжээ.
+                            </p>
+                        </div>
+                        <button type="button" data-article="trend-evening" class="open-article-btn text-left text-xs font-semibold uppercase tracking-[0.22em] text-rose hover:underline underline-offset-4">
+                            Бүрэн нийтлэл унших →
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             MONGOLIAN LOCAL DESIGNERS & EVENTS
+             =================================================================== -->
+        <section id="local-designers" class="band-dark py-20 sm:py-28 lg:py-32 border-t border-dark-hair" aria-labelledby="local-heading">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+                <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-dark-hair pb-8 mb-14">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.34em] text-gold block mb-2">
+                            03 / Монгол загвар
+                        </span>
+                        <h2 id="local-heading" class="font-serif text-4xl sm:text-5xl font-medium">
+                            Локал дизайнерууд ба эвент
+                        </h2>
+                    </div>
+                    <p class="text-xs uppercase tracking-[0.22em] text-muted-dark">
+                        Улаанбаатар &bull; Ноолуур &bull; Өв соёл
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Designer Card 1 -->
+                    <article class="reveal group band-surface-dark border border-dark-hair overflow-hidden flex flex-col">
+                        <div class="aspect-[16/11] overflow-hidden">
+                            <img
+                                src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1000&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/900x620/141211/C9A96E?text=CASHMERE';"
+                                alt="Монгол ноолууран сүлжмэл хувцасны орчин үеийн цуглуулга"
+                                class="photo-zoom w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-rose mb-2">
+                                    <span>Ноолуур &amp; Модерн</span>
+                                    <span class="text-muted-dark">6 мин</span>
+                                </div>
+                                <h3 class="font-serif text-2xl font-medium mb-3">
+                                    Монгол ноолуурын дэлхийд үнэлэгдэх шинэ дүр төрх
+                                </h3>
+                                <p class="text-sm text-muted-dark leading-relaxed mb-6">
+                                    Дотоодын дизайнерууд үндэсний дээлийн захны нарийн хийцийг орчин үеийн минимал пальтотой хослуулан урлаж, Милан болон Парисын шоурумд амжилттай танилцуулж байна.
+                                </p>
+                            </div>
+                            <button type="button" data-article="mongol-cashmere" class="open-article-btn text-left text-xs font-semibold uppercase tracking-[0.22em] text-gold hover:underline underline-offset-4">
+                                Нийтлэлийг бүрэн унших →
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Designer Card 2 -->
+                    <article class="reveal group band-surface-dark border border-dark-hair overflow-hidden flex flex-col">
+                        <div class="aspect-[16/11] overflow-hidden">
+                            <img
+                                src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1000&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/900x620/141211/C9A96E?text=ATELIER';"
+                                alt="Улаанбаатарын залуу загвар зохион бүтээгчдийн урлан"
+                                class="photo-zoom w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-rose mb-2">
+                                    <span>Шинэ үе</span>
+                                    <span class="text-muted-dark">5 мин</span>
+                                </div>
+                                <h3 class="font-serif text-2xl font-medium mb-3">
+                                    Улаанбаатарын залуу дизайнеруудын урлан ба хатгамлын сэргэлт
+                                </h3>
+                                <p class="text-sm text-muted-dark leading-relaxed mb-6">
+                                    Тогтвортой үйлдвэрлэл, байгалийн будаг, уламжлалт зээгт наамал болон орчин үеийн чөлөөт силуэтээр олон улсын анхаарлыг татаж буй дотоодын залуу брэндүүд.
+                                </p>
+                            </div>
+                            <button type="button" data-article="young-designers" class="open-article-btn text-left text-xs font-semibold uppercase tracking-[0.22em] text-gold hover:underline underline-offset-4">
+                                Нийтлэлийг бүрэн унших →
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Events Calendar Card -->
+                    <div class="reveal corner-frame band-surface-dark border border-dark-hair p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold block mb-2">
+                                Хуанли 2026–2027
+                            </span>
+                            <h3 class="font-serif text-3xl font-medium mb-6">
+                                Ойрын арга хэмжээ
+                            </h3>
+                            <ul class="space-y-5">
+                                <li class="border-l border-gold pl-4">
+                                    <span class="block text-[11px] uppercase tracking-[0.2em] text-gold">2026.12.22 &bull; Улаанбаатар</span>
+                                    <span class="block font-serif text-xl font-medium mt-0.5">Ulaanbaatar Winter Gala</span>
+                                    <span class="block text-xs text-muted-dark">Хүртээмжтэй аудио тайлбартай шоу</span>
+                                </li>
+                                <li class="border-l border-dark-hair pl-4">
+                                    <span class="block text-[11px] uppercase tracking-[0.2em] text-muted-dark">2027.01.18 &bull; Шангри-Ла</span>
+                                    <span class="block font-serif text-xl font-medium mt-0.5">Монгол Ноолуур Экспо</span>
+                                    <span class="block text-xs text-muted-dark">Дотоодын 30+ брэнд оролцоно</span>
+                                </li>
+                                <li class="border-l border-dark-hair pl-4">
+                                    <span class="block text-[11px] uppercase tracking-[0.2em] text-muted-dark">2027.02.10 &bull; СТӨ</span>
+                                    <span class="block font-serif text-xl font-medium mt-0.5">Залуу Дизайнер Форум</span>
+                                    <span class="block text-xs text-muted-dark">Нээлттэй үзэсгэлэн, хэлэлцүүлэг</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="mt-8 block text-center w-full py-3.5 rounded-full btn-luxury text-[11px] font-semibold uppercase tracking-[0.22em]">
+                            Бүртгүүлэх
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             CONTACT & FEEDBACK (With Clickable Phone: 90492448)
+             =================================================================== -->
+        <section id="contact" class="band-surface-dark border-t border-dark-hair py-20 sm:py-28" aria-labelledby="contact-heading">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.34em] text-gold block mb-2">
+                                Холбоо барих
+                            </span>
+                            <h2 id="contact-heading" class="font-serif text-4xl sm:text-5xl font-medium mb-4">
+                                Санал хүсэлтээ хуваалцах
+                            </h2>
+                            <p class="text-sm sm:text-base text-muted-dark leading-relaxed">
+                                Нийтлэл, хамтын ажиллагаа болон хүртээмжийн талаарх санал хүсэлтээ доорх дугаараар эсвэл маягтаар илгээнэ үү.
+                            </p>
+                        </div>
+
+                        <div class="corner-frame border border-dark-hair p-7">
+                            <span class="block text-[11px] uppercase tracking-[0.28em] text-muted-dark mb-3">
+                                Шууд холбогдох утас
+                            </span>
+                            <a href="tel:90492448" class="inline-flex items-center gap-3 font-serif text-4xl sm:text-5xl text-gold hover:opacity-80 transition" aria-label="Утасны дугаар 90492448 руу залгах">
+                                <svg class="w-7 h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                                <span>90492448</span>
+                            </a>
+                            <p class="mt-3 text-xs text-muted-dark">
+                                Улаанбаатар хот &bull; Даваа–Ням 09:00–20:00
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="feedback-form" class="lg:col-span-7 space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="user-name" class="block text-xs uppercase tracking-[0.2em] text-muted-dark mb-2">
+                                    Таны нэр <span class="text-gold">*</span>
+                                </label>
+                                <input type="text" id="user-name" required placeholder="Жнь: Анужин" class="luxury-input w-full px-4 py-3.5 rounded-lg text-sm">
+                            </div>
+                            <div>
+                                <label for="user-phone" class="block text-xs uppercase tracking-[0.2em] text-muted-dark mb-2">
+                                    Утас эсвэл и-мэйл <span class="text-gold">*</span>
+                                </label>
+                                <input type="text" id="user-phone" required placeholder="Жнь: 90492448" class="luxury-input w-full px-4 py-3.5 rounded-lg text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="user-topic" class="block text-xs uppercase tracking-[0.2em] text-muted-dark mb-2">Сэдэв</label>
+                            <select id="user-topic" class="luxury-input w-full px-4 py-3.5 rounded-lg text-sm">
+                                <option value="feedback" class="bg-[#141211]">Сайтын санал хүсэлт, хүртээмж</option>
+                                <option value="editorial" class="bg-[#141211]">Нийтлэл, мэдээ санал болгох</option>
+                                <option value="collab" class="bg-[#141211]">Хамтын ажиллагаа / Зар сурталчилгаа</option>
+                                <option value="event" class="bg-[#141211]">Арга хэмжээнд бүртгүүлэх</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="user-message" class="block text-xs uppercase tracking-[0.2em] text-muted-dark mb-2">
+                                Зурвас <span class="text-gold">*</span>
+                            </label>
+                            <textarea id="user-message" rows="4" required placeholder="Санал хүсэлтээ бичнэ үү..." class="luxury-input w-full px-4 py-3.5 rounded-lg text-sm"></textarea>
+                        </div>
+
+                        <div id="form-feedback-msg" role="status" aria-live="polite" class="hidden p-4 rounded-lg border text-sm font-medium"></div>
+
+                        <button type="submit" class="w-full sm:w-auto px-10 py-4 rounded-full btn-luxury text-xs font-semibold uppercase tracking-[0.22em]">
+                            Санал хүсэлт илгээх
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="band-dark border-t border-dark-hair py-12">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <span class="font-serif text-2xl tracking-[0.28em]">UZEMJ</span>
+                <p class="text-xs text-muted-dark mt-1">© 2026 UZEMJ MAGAZINE (Үзэмж Сэтгүүл). Бүх эрх хуулиар хамгаалагдсан.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-7 text-[11px] uppercase tracking-[0.22em]">
+                <a href="tel:90492448" class="text-gold hover:underline underline-offset-4">Утас: 90492448</a>
+                <a href="#news" class="text-muted-dark hover:text-gold transition">Шинэ мэдээ</a>
+                <a href="#runway" class="text-muted-dark hover:text-gold transition">Загварын тайз</a>
+                <a href="#trends" class="text-muted-dark hover:text-gold transition">Тренд нийтлэл</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Full Article Reader Modal -->
+    <div id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden bg-black/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+        <div class="band-surface-dark border border-gold max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-12 relative rounded-xl">
+            <button type="button" id="close-modal-btn" aria-label="Цонхыг хаах" class="sticky top-0 float-right px-4 py-1.5 rounded-full btn-outline-luxury text-xs uppercase tracking-wider bg-[#281B20] z-10">
+                Хаах ✕
+            </button>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-gold mb-4">
+                <span id="modal-category"></span>
+                <span>&bull;</span>
+                <span id="modal-meta" class="text-muted-dark"></span>
+            </div>
+            <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mb-6 leading-tight pr-4"></h3>
+            <div id="modal-body" class="space-y-5 text-base sm:text-[17px] text-muted-dark leading-[1.85] mb-10"></div>
+            <div class="border-t border-dark-hair pt-6 flex flex-wrap items-center justify-between gap-4">
+                <span class="text-xs uppercase tracking-[0.2em] text-muted-dark">UZEMJ MAGAZINE &bull; Үзэмж Сэтгүүл</span>
+                <button type="button" id="close-modal-btn-bottom" class="px-8 py-3 rounded-full btn-luxury text-xs font-semibold uppercase tracking-[0.2em]">
+                    Уншиж дууслаа, хаах
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // Font Scaling Accessibility
+            const root = document.documentElement;
+            let currentScale = 1;
+            function applyScale(s) {
+                currentScale = Math.min(1.38, Math.max(0.85, s));
+                root.style.setProperty('--font-scale', currentScale.toFixed(2));
+            }
+            document.getElementById('font-inc').addEventListener('click', () => applyScale(currentScale + 0.1));
+            document.getElementById('font-dec').addEventListener('click', () => applyScale(currentScale - 0.1));
+            document.getElementById('font-reset').addEventListener('click', () => applyScale(1));
+
+            // One-Click High-Contrast Mode Toggle
+            const contrastBtn = document.getElementById('contrast-toggle');
+            const contrastLabel = document.getElementById('contrast-label');
+            contrastBtn.addEventListener('click', () => {
+                const active = document.body.classList.toggle('high-contrast');
+                contrastBtn.setAttribute('aria-pressed', String(active));
+                contrastLabel.textContent = active ? 'Энгийн горим' : 'Өндөр ялгарал';
+            });
+
+            // Scroll Reading-Progress Bar
+            const progressBar = document.getElementById('reading-progress');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+                progressBar.style.width = pct + '%';
+            }, { passive: true });
+
+            // Scroll Reveal Animations (IntersectionObserver)
+            const reveals = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                reveals.forEach((el) => obs.observe(el));
+            } else {
+                reveals.forEach((el) => el.classList.add('visible'));
+            }
+
+            // Interactive Category Filter Tabs for Lookbook Masonry
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            const lookbookItems = document.querySelectorAll('.lookbook-item');
+            filterTabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const filter = tab.getAttribute('data-filter');
+                    filterTabs.forEach((t) => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+
+                    lookbookItems.forEach((item) => {
+                        const match = filter === 'all' || item.getAttribute('data-category') === filter;
+                        if (match) {
+                            item.classList.remove('is-hidden');
+                            requestAnimationFrame(() => item.classList.remove('is-fading'));
+                        } else {
+                            item.classList.add('is-fading');
+                            setTimeout(() => item.classList.add('is-hidden'), 260);
+                        }
+                    });
+                });
+            });
+
+            // Interactive Runway Color Swatches
+            const swatchLabel = document.getElementById('swatch-label');
+            const swatchBtns = document.querySelectorAll('.swatch-btn');
+            swatchBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    swatchBtns.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    swatchLabel.textContent = 'Өнгө: ' + btn.getAttribute('data-name');
+                });
+            });
+
+            // Long-Form Editorial Articles Database
+            const articles = {
+                milan: {
+                    category: 'Миланы загварын долоо хоног',
+                    meta: 'Б. Номин-Эрдэнэ • 6 мин унших • 2026.12.16',
+                    title: 'Архитектурлаг мөр ба цэмцгэр эсгүүрийн сэргэлт',
+                    paragraphs: [
+                        '2026 оны Миланы загварын долоо хоног нь Италийн сонгодог оёдлын өвийг шинэ үеийн хүчирхэг эмэгтэйлэг төрхтэй хэрхэн төгс хослуулж болохыг харуулсан жинхэнэ урлагийн баяр байлаа. Тайзнаа гарсан ихэнх загвар хэт нүсэр чимэглэлээс татгалзаж, харин мөрний архитектурлаг шугам, нарийн бэлхүүс, хүнд жинтэй цэвэр ноосон материалын өөрийнх нь гоо үзэсгэлэнг тодрууллаа.',
+                        'Өнгөний хувьд шампань алт, гүн эспрессо, элсэн бор болон зөөлөн сарнайн туяа зонхилсон нь өндөр зэрэглэлийн тайван атлаа мартагдашгүй уур амьсгалыг бүрдүүлэв. Ялангуяа нарийн савхин бүсийг өргөн эсгүүртэй костюм дээр бүсэлж өгсөн нь биеийн пропорцийг гайхалтай тэнцвэртэй харагдуулж байлаа.',
+                        '“Энэ улирлын эмэгтэй хүн хэн нэгний анхаарлыг татахын тулд чанга хашгирах шаардлагагүй. Түүний өмссөн пальтоны оёдол, алхаанд нь дагах торгон даашинзны долгио өөрөө бүхнийг өгүүлнэ” хэмээн загварын шүүмжлэгчид онцолсон юм.'
+                    ],
+                    takeaways: [
+                        'Хүчирхэг, цэмцгэр мөртэй сонгодог костюм ба пальто.',
+                        'Шампань алт болон гүн эспрессо өнгөний төгс зохицол.',
+                        'Урт хугацаанд үнэ цэнээ алдахгүй цэвэр байгалийн ноос, кашемир материал.'
+                    ]
+                },
+                paris: {
+                    category: 'Парисын загварын долоо хоног',
+                    meta: 'Т. Сарнай • 7 мин унших • 2026.12.14',
+                    title: 'Шөнийн хилэн ба Haute Couture гар урлалын тансаглал',
+                    paragraphs: [
+                        'Парис хот дахин нэг удаа дэлхийн загварын зүрх болохоо баталлаа. Энэ улирлын шоунуудад гар аргаар урласан нарийн хатгамал, хөдөлгөөнтэй торго, гэрлийг зөөлөн ойлгодог шөнийн хилэн материал голлох байр суурь эзлэв.',
+                        'Бүтээлч захирлууд 1950-иад оны сонгодог draping буюу даавууг бие дээр шууд нугалж хэлбэржүүлэх техникийг орчин үеийн авангард пропорцтой хослуулсан нь онцгой байлаа. Нэг даашинзыг бүтээхэд дунджаар 250-аас 400 цагийн гар ажиллагаа зарцуулагдсан нь Haute Couture-ийн жинхэнэ үнэ цэнийг илтгэнэ.',
+                        'Эмэгтэйлэг атлаа нууцлаг энэхүү хэв маяг нь 2026-2027 оны үдшийн болон ёслолын хувцаслалтын чиг хандлагыг тодорхойлж байна.'
+                    ],
+                    takeaways: [
+                        'Хөдөлгөөнтэй торго ба гар хатгамал бүхий үдшийн даашинзууд.',
+                        'Сарнайн алт болон гүн улаан, хар хилэнгийн зохицол.',
+                        'Биеийн хэлбэрийг зөөлөн тодотгосон сонгодог draping техник.'
+                    ]
+                },
+                ny: {
+                    category: 'Нью-Йоркийн загварын долоо хоног',
+                    meta: 'Э. Маргад • 5 мин унших • 2026.12.11',
+                    title: 'Хотын минимализм ба хүртээмжтэй дизайны хувьсгал',
+                    paragraphs: [
+                        'Нью-Йоркийн тайзнаа энэ жил гоо үзэсгэлэн ба хүртээмжтэй байдал хоёр хэзээ ч салшгүй ойлголт болохыг тодоор харууллаа. Их хотын завгүй хэмнэлд зохицох чөлөөт силуэттэй пальто, амьсгалдаг байгалийн даавуунууд голлохын зэрэгцээ олон брэнд хөгжлийн бэрхшээлтэй иргэдэд ээлтэй шийдлийг цуглуулгадаа тусгажээ.',
+                        'Соронзон нууц товч, суугаа болон зогсоо байрлалд аль алинд нь үрчийж татахгүй ухаалаг эсгүүр, өмсөж тайлахад хялбар өргөн ханцуй зэрэг нь люкс загвар хүн бүрд нээлттэй байх ёстойг нотоллоо.'
+                    ],
+                    takeaways: [
+                        'Соронзон товчтой, өмсөхөд хялбар люкс пальто.',
+                        'Өдөр тутмын тав тух ба минималист гоо зүйн нэгдэл.',
+                        'Хүртээмжтэй дизайн нь дэлхийн загварын шинэ стандарт болов.'
+                    ]
+                },
+                'trend-minimal': {
+                    category: 'Тренд шинжилгээ',
+                    meta: 'А. Энхжин • 8 мин унших • 2026.12.17',
+                    title: 'Уран баримлын минимализм ба шингэн торгоны яруу найраг',
+                    paragraphs: [
+                        'Сүүлийн жилүүдэд дэлхий нийтээр давалгайлсан “Quiet Luxury” буюу чимээгүй тансаглал нь 2026 оны өвөл, хаврын улиралд илүү баримал мэт хэлбэртэй, эмэгтэйлэг бөгөөд өвөрмөц шинэ шатанд гарлаа. Загвар өмсөх нь зөвхөн брэндийн лого харуулах бус, харин даавууны чанар, оёдлын төгс тэнцвэрт байдлаар өөрийн мэдрэмжийг илэрхийлэх урлаг болжээ.',
+                        'Шингэн торгон даашинз нь хүнд жинтэй кашемир пальтотой хоршин өвлийн хүйтэнд ч дулаан атлаа тансаг сэтгэгдэл төрүүлж чадна. Зааны ясан, сувдан ягаан, гүн эспрессо өнгөнүүд нь бие биедээ уусан, нүдэнд таатай зохицол үүсгэдэг.',
+                        'Хэрэв та энэ улиралд шүүгээгээ шинэчлэхээр төлөвлөж байгаа бол нэг л төгс эсгүүртэй урт пальто, нэг чанартай торгон цамц сонгоход хангалттай.'
+                    ],
+                    takeaways: [
+                        'Том логоноос татгалзаж, материал ба оёдлын чанарыг чухалчлах.',
+                        'Шингэн торго болон дулаан ноолуурын контраст хослол.',
+                        'Сувдан ягаан, зааны ясан, эспрессо өнгөний монохром шийдэл.'
+                    ]
+                },
+                'trend-maximal': {
+                    category: 'Тренд шинжилгээ',
+                    meta: 'О. Хулан • 6 мин унших • 2026.12.13',
+                    title: 'Авангард максимализм ба Барокко урлагийн эргэн ирэлт',
+                    paragraphs: [
+                        'Минимализмын эсрэг хөдөлгөөн болж гарч ирсэн 2026 оны максимализм нь хэт эмх замбараагүй бус, харин урлагийн түүхэнд суурилсан гоо зүйн баялаг илэрхийлэл юм. Барокко үеийн сүрлэг хээ, том алтлаг ээмэг, олон давхар сувд, хилэн болон торны давхарга нь шинэ үеийн өөртөө итгэлтэй бүсгүйчүүдийн сонголт болж байна.',
+                        'Гол дүрэм бол тэнцвэр: хэрэв та тод чимэглэлтэй даашинз эсвэл хүрэм сонгосон бол бусад элементээ энгийн байлгах нь таны төрхийг илүү үнэтэй, тансаг харагдуулна.'
+                    ],
+                    takeaways: [
+                        'Барокко хээ ба алтлаг гоёл чимэглэлийн зохистой давхарга.',
+                        'Хилэн болон торны баялаг текстурын хослол.',
+                        'Хувь хүний өвөрмөц зан чанарыг зоригтой илэрхийлэх.'
+                    ]
+                },
+                'trend-evening': {
+                    category: 'Тренд шинжилгээ',
+                    meta: 'Т. Сарнай • 5 мин унших • 2026.12.09',
+                    title: 'Архитектурлаг үдшийн даашинз ба орчин үеийн draping',
+                    paragraphs: [
+                        'Үдшийн болон улаан хивсний гоёлын даашинзууд энэ жил зөвхөн гялалзах бус, харин уран баримал мэт хэлбэр дүрстэй болж хувирлаа. Тэгш бус хэмтэй мөр, нурууны гүн зүсэлт, биеийн дагуу зөөлөн урсах draping нугалаасууд нь эмэгтэйлэг гоо сайхныг хэт шахаж барилгүйгээр хүндэтгэлтэй тодотгодог.',
+                        'Сарнайн туяа, бордо, шампань алт болон гүн хар өнгөнүүд нь гэрэлтүүлгийн дор онцгой гүнзгий харагдаж, ямар ч ёслолын арга хэмжээнд мартагдашгүй сэтгэгдэл үлдээнэ.'
+                    ],
+                    takeaways: [
+                        'Тэгш бус хэм ба ухаалаг draping нугалаасууд.',
+                        'Биед эвтэйхэн, амьсгалдаг өндөр чанарын торгон материал.',
+                        'Сарнайн туяа ба шампань алтлаг өнгөний сонгодог сэтгэгдэл.'
+                    ]
+                },
+                'mongol-cashmere': {
+                    category: 'Монгол загвар',
+                    meta: 'Б. Номин-Эрдэнэ • 6 мин унших • 2026.12.15',
+                    title: 'Монгол ноолуурын дэлхийд үнэлэгдэх шинэ дүр төрх',
+                    paragraphs: [
+                        'Монгол ноолуур нь хөнгөн, дулаахан, байгальд ээлтэй чанараараа дэлхийн тансаг зах зээлд онцгой байр суурь эзэлдэг. Харин сүүлийн жилүүдэд манай дотоодын дизайнерууд зөвхөн түүхий эд нийлүүлэх бус, харин олон улсын өндөр зэрэглэлийн дизайн, брендингтэй бүтээгдэхүүнээр өрсөлдөх боллоо.',
+                        'Үндэсний дээлийн зах, товч, шилбэний нарийн хийцийг орчин үеийн минимал пальто болон сүлжмэл цамцанд шингээснээр гадаадын худалдан авагчдын анхаарлыг татаж, Милан, Парисын шоурумд амжилттай танилцуулагдаж байна.'
+                    ],
+                    takeaways: [
+                        'Монгол ноолуур ба үндэсний эсгүүрийн орчин үеийн хоршил.',
+                        'Тогтвортой, байгальд ээлтэй үйлдвэрлэлийн өндөр үнэлэмж.',
+                        'Олон улсын зах зээлд танигдаж буй дотоодын брэндүүд.'
+                    ]
+                },
+                'young-designers': {
+                    category: 'Шинэ үе',
+                    meta: 'Э. Маргад • 5 мин унших • 2026.12.10',
+                    title: 'Улаанбаатарын залуу дизайнеруудын урлан ба хатгамлын сэргэлт',
+                    paragraphs: [
+                        'Улаанбаатар хотын залуу загвар зохион бүтээгчид уламжлалт зээгт наамал, гар хатгамлын урлалыг өнөөгийн хотын соёл, авангард хэлбэр дүрстэй зоригтойгоор сүлж байна.',
+                        'Тэд олон тооны үйлдвэрлэлээс илүү цөөн тооны, чанартай, түүх өгүүлэх бүтээлд төвлөрч, Монголын загварын салбарт цоо шинэ өнгө төрх, эрч хүчийг авчирч байна.'
+                    ],
+                    takeaways: [
+                        'Зээгт наамал ба гар хатгамлын орчин үеийн тайлал.',
+                        'Цөөн тооны, өндөр чанартай автор цуглуулгууд.',
+                        'Залуу уран бүтээлчдийн шинэ үеийн сэтгэлгээ.'
+                    ]
+                }
+            };
+
+            const modal = document.getElementById('article-modal');
+            const mCat = document.getElementById('modal-category');
+            const mMeta = document.getElementById('modal-meta');
+            const mTitle = document.getElementById('modal-title');
+            const mBody = document.getElementById('modal-body');
+            const closeBtn = document.getElementById('close-modal-btn');
+
+            function closeModal() { modal.classList.add('hidden'); }
+            document.querySelectorAll('.open-article-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const data = articles[btn.getAttribute('data-article')];
+                    if (data) {
+                        mCat.textContent = data.category;
+                        mMeta.textContent = data.meta;
+                        mTitle.textContent = data.title;
+                        let html = data.paragraphs.map((p) => `<p>${p}</p>`).join('');
+                        if (data.takeaways && data.takeaways.length) {
+                            html += `<div class="mt-8 p-6 border border-dark-hair rounded-lg bg-black/20">
+                                <h4 class="text-xs font-semibold uppercase tracking-[0.24em] text-gold mb-3">Гол санаанууд</h4>
+                                <ul class="list-disc list-inside space-y-2 text-sm text-muted-dark">
+                                    ${data.takeaways.map((t) => `<li>${t}</li>`).join('')}
+                                </ul>
+                            </div>`;
+                        }
+                        mBody.innerHTML = html;
+                        modal.classList.remove('hidden');
+                        closeBtn.focus();
+                    }
+                });
+            });
+            closeBtn.addEventListener('click', closeModal);
+            document.getElementById('close-modal-btn-bottom').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            // Feedback Form Validation
+            const form = document.getElementById('feedback-form');
+            const msgBox = document.getElementById('form-feedback-msg');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('user-name').value.trim();
+                const phone = document.getElementById('user-phone').value.trim();
+                const message = document.getElementById('user-message').value.trim();
+                msgBox.classList.remove('hidden', 'border-red-400', 'text-red-300', 'border-gold', 'text-gold');
+
+                if (!name || !phone || !message) {
+                    msgBox.classList.add('border-red-400', 'text-red-300');
+                    msgBox.textContent = 'Анхаар: Одоор тэмдэглэсэн бүх талбарыг бүрэн бөглөнө үү.';
+                    return;
+                }
+                msgBox.classList.add('border-gold', 'text-gold');
+                msgBox.textContent = `Баярлалаа, ${name}! Таны санал хүсэлтийг хүлээн авлаа. Яаралтай бол 90492448 дугаараар холбогдоно уу.`;
+                form.reset();
+            });
+        })();
+    </script>
+</body>
+</html>
